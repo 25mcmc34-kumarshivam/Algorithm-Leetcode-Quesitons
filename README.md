@@ -23,3 +23,10 @@ Copy each problem's Solution.java into the LeetCode Java editor. LeetCode provid
 | 773 | [Sliding Puzzle](0773-sliding-puzzle/README.md) | Breadth-first search |
 | 990 | [Satisfiability of Equality Equations](0990-satisfiability-of-equality-equations/README.md) | Union-find |
 | 1143 | [Longest Common Subsequence](1143-longest-common-subsequence/README.md) | Dynamic programming |
+
+## Coding assignments
+
+| Assignment | Approach |
+| --- | --- |
+| [Friendship Network Tracker](assignments/friendship-network-tracker/README.md) | Union-find with circle sizes |
+| [Maze Shortest Path](assignments/maze-shortest-path/README.md) | Breadth-first search on a four-direction grid |

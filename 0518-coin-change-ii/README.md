@@ -22,16 +22,16 @@ O(c × A + A) time and O(A) space for c coins and amount A, with an array of len
 
 ### Line-by-line walkthrough
 
-| Java line | What it does |
-| --- | --- |
-| [1](Solution.java#L1) | Make Java utility classes available. This import is optional when no utilities are used. |
-| [3](Solution.java#L3) | Define the Solution class LeetCode calls. |
-| [4](Solution.java#L4) | Receive the target amount and available denominations. |
-| [5](Solution.java#L5) | Create a counter for each sum from zero through the target. |
-| [6](Solution.java#L6) | There is one way to make zero, by picking no coins. |
-| [7](Solution.java#L7) | Use each denomination as the outer loop so orderings are counted once. |
-| [8](Solution.java#L8) | Start at the coin value. Keep earlier ways and add ways that use at least one current coin from the smaller sum. |
-| [9](Solution.java#L9) | Read the number of combinations at the requested amount. |
+| Line | Java code | What it does |
+| --- | --- | --- |
+| [1](Solution.java#L1) | `import java.util.*;` | Make Java utility classes available. This import is optional when no utilities are used. |
+| [3](Solution.java#L3) | `class Solution {` | Define the Solution class LeetCode calls. |
+| [4](Solution.java#L4) | `public int change(int amount,int[] coins) {` | Receive the target amount and available denominations. |
+| [5](Solution.java#L5) | `int[] ways=new int[amount+1];` | Create a counter for each sum from zero through the target. |
+| [6](Solution.java#L6) | `ways[0]=1;` | There is one way to make zero, by picking no coins. |
+| [7](Solution.java#L7) | `for(int coin:coins)` | Use each denomination as the outer loop so orderings are counted once. |
+| [8](Solution.java#L8) | `for(int sum=coin;sum<=amount;sum++) ways[sum]+=ways[sum-coin];` | Start at the coin value. Keep earlier ways and add ways that use at least one current coin from the smaller sum. |
+| [9](Solution.java#L9) | `return ways[amount];` | Read the number of combinations at the requested amount. |
 
 Blank lines improve readability. A standalone closing brace ends the current block.
 
@@ -55,15 +55,31 @@ c coins aur amount A ke liye time O(c × A + A) aur space O(A) hai. Array ki len
 
 ### Code line by line
 
-| Java line | Is line ka kaam |
-| --- | --- |
-| [1](Solution.java#L1) | Java utility classes available karo. Jahan utilities use nahi hoti, wahaan ye import optional hai. |
-| [3](Solution.java#L3) | Solution class define karo jise LeetCode call karta hai. |
-| [4](Solution.java#L4) | Target amount aur denominations lo. |
-| [5](Solution.java#L5) | Zero se target tak har sum ka counter banao. |
-| [6](Solution.java#L6) | Zero banane ka ek way hai, koi coin mat lo. |
-| [7](Solution.java#L7) | Denomination outer loop mein rakho taaki order badal kar same combination dobara count na ho. |
-| [8](Solution.java#L8) | Coin value se start karo. Purane ways rakho aur smaller sum ke ways mein current coin jod kar naye ways add karo. |
-| [9](Solution.java#L9) | Target amount ke combinations ka count return karo. |
+| Line | Java code | Is line ka kaam |
+| --- | --- | --- |
+| [1](Solution.java#L1) | `import java.util.*;` | Java utility classes available karo. Jahan utilities use nahi hoti, wahaan ye import optional hai. |
+| [3](Solution.java#L3) | `class Solution {` | Solution class define karo jise LeetCode call karta hai. |
+| [4](Solution.java#L4) | `public int change(int amount,int[] coins) {` | Target amount aur denominations lo. |
+| [5](Solution.java#L5) | `int[] ways=new int[amount+1];` | Zero se target tak har sum ka counter banao. |
+| [6](Solution.java#L6) | `ways[0]=1;` | Zero banane ka ek way hai, koi coin mat lo. |
+| [7](Solution.java#L7) | `for(int coin:coins)` | Denomination outer loop mein rakho taaki order badal kar same combination dobara count na ho. |
+| [8](Solution.java#L8) | `for(int sum=coin;sum<=amount;sum++) ways[sum]+=ways[sum-coin];` | Coin value se start karo. Purane ways rakho aur smaller sum ke ways mein current coin jod kar naye ways add karo. |
+| [9](Solution.java#L9) | `return ways[amount];` | Target amount ke combinations ka count return karo. |
 
 Blank lines readability ke liye hain. Akeli closing brace current block band karti hai.
+
+## Complete Java solution
+
+```java
+import java.util.*;
+
+class Solution {
+    public int change(int amount,int[] coins) {
+        int[] ways=new int[amount+1];
+        ways[0]=1;
+        for(int coin:coins)
+            for(int sum=coin;sum<=amount;sum++) ways[sum]+=ways[sum-coin];
+        return ways[amount];
+    }
+}
+```

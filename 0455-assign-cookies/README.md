@@ -22,16 +22,16 @@ O(g log g + s log s + g + s) time for g children and s cookies. Matching itself 
 
 ### Line-by-line walkthrough
 
-| Java line | What it does |
-| --- | --- |
-| [1](Solution.java#L1) | Make Java utility classes available. This import is optional when no utilities are used. |
-| [3](Solution.java#L3) | Define the Solution class LeetCode calls. |
-| [4](Solution.java#L4) | Receive greed values and available cookie sizes. |
-| [5](Solution.java#L5) | Sort the requirements smallest first. |
-| [6](Solution.java#L6) | Sort available cookie sizes smallest first. |
-| [7](Solution.java#L7) | The child pointer is both the next demand index and the number satisfied. |
-| [8](Solution.java#L8) | For each cookie, check the pointer bounds first, then test size and advance on success. |
-| [9](Solution.java#L9) | Return the number of successful assignments. |
+| Line | Java code | What it does |
+| --- | --- | --- |
+| [1](Solution.java#L1) | `import java.util.*;` | Make Java utility classes available. This import is optional when no utilities are used. |
+| [3](Solution.java#L3) | `class Solution {` | Define the Solution class LeetCode calls. |
+| [4](Solution.java#L4) | `public int findContentChildren(int[] g,int[] s) {` | Receive greed values and available cookie sizes. |
+| [5](Solution.java#L5) | `Arrays.sort(g);` | Sort the requirements smallest first. |
+| [6](Solution.java#L6) | `Arrays.sort(s);` | Sort available cookie sizes smallest first. |
+| [7](Solution.java#L7) | `int child=0;` | The child pointer is both the next demand index and the number satisfied. |
+| [8](Solution.java#L8) | `for(int cookie:s) if(child<g.length && cookie>=g[child]) child++;` | For each cookie, check the pointer bounds first, then test size and advance on success. |
+| [9](Solution.java#L9) | `return child;` | Return the number of successful assignments. |
 
 Blank lines improve readability. A standalone closing brace ends the current block.
 
@@ -55,15 +55,31 @@ g children aur s cookies ke liye time O(g log g + s log s + g + s). Matching ki 
 
 ### Code line by line
 
-| Java line | Is line ka kaam |
-| --- | --- |
-| [1](Solution.java#L1) | Java utility classes available karo. Jahan utilities use nahi hoti, wahaan ye import optional hai. |
-| [3](Solution.java#L3) | Solution class define karo jise LeetCode call karta hai. |
-| [4](Solution.java#L4) | Greed values aur cookie sizes lo. |
-| [5](Solution.java#L5) | Requirements ko chhote se bade order mein sort karo. |
-| [6](Solution.java#L6) | Cookie sizes ko chhote se bade order mein sort karo. |
-| [7](Solution.java#L7) | Child pointer agli demand ka index bhi hai aur satisfied children ka count bhi. |
-| [8](Solution.java#L8) | Har cookie par pehle pointer bounds check karo. Phir size check karo aur fit ho toh pointer aage badhao. |
-| [9](Solution.java#L9) | Successful assignments ka count return karo. |
+| Line | Java code | Is line ka kaam |
+| --- | --- | --- |
+| [1](Solution.java#L1) | `import java.util.*;` | Java utility classes available karo. Jahan utilities use nahi hoti, wahaan ye import optional hai. |
+| [3](Solution.java#L3) | `class Solution {` | Solution class define karo jise LeetCode call karta hai. |
+| [4](Solution.java#L4) | `public int findContentChildren(int[] g,int[] s) {` | Greed values aur cookie sizes lo. |
+| [5](Solution.java#L5) | `Arrays.sort(g);` | Requirements ko chhote se bade order mein sort karo. |
+| [6](Solution.java#L6) | `Arrays.sort(s);` | Cookie sizes ko chhote se bade order mein sort karo. |
+| [7](Solution.java#L7) | `int child=0;` | Child pointer agli demand ka index bhi hai aur satisfied children ka count bhi. |
+| [8](Solution.java#L8) | `for(int cookie:s) if(child<g.length && cookie>=g[child]) child++;` | Har cookie par pehle pointer bounds check karo. Phir size check karo aur fit ho toh pointer aage badhao. |
+| [9](Solution.java#L9) | `return child;` | Successful assignments ka count return karo. |
 
 Blank lines readability ke liye hain. Akeli closing brace current block band karti hai.
+
+## Complete Java solution
+
+```java
+import java.util.*;
+
+class Solution {
+    public int findContentChildren(int[] g,int[] s) {
+        Arrays.sort(g);
+        Arrays.sort(s);
+        int child=0;
+        for(int cookie:s) if(child<g.length && cookie>=g[child]) child++;
+        return child;
+    }
+}
+```

@@ -22,22 +22,22 @@ O(mn + m + n) time and O(n) space for word lengths m and n.
 
 ### Line-by-line walkthrough
 
-| Java line | What it does |
-| --- | --- |
-| [1](Solution.java#L1) | Make Java utility classes available. This import is optional when no utilities are used. |
-| [3](Solution.java#L3) | Define the Solution class LeetCode calls. |
-| [4](Solution.java#L4) | Take the source word and the target word. |
-| [5](Solution.java#L5) | Allocate a cell for every target prefix length including zero. |
-| [6](Solution.java#L6) | An empty source takes j insertions to form j characters. |
-| [7](Solution.java#L7) | Extend the source prefix by one character each round. |
-| [8](Solution.java#L8) | Save the old column-zero value for the first diagonal. |
-| [9](Solution.java#L9) | A source of length i takes i deletions to become empty. |
-| [10](Solution.java#L10) | Process target prefixes from left to right. |
-| [11](Solution.java#L11) | Save the old value above before this cell changes. |
-| [12](Solution.java#L12) | If the last characters match, reuse the diagonal cost. |
-| [13](Solution.java#L13) | Otherwise add one to the cheapest neighbor. Diagonal replaces, above deletes, and left inserts. |
-| [14](Solution.java#L14) | Carry the old above value forward as the next diagonal. |
-| [17](Solution.java#L17) | Return the cost for both full words. |
+| Line | Java code | What it does |
+| --- | --- | --- |
+| [1](Solution.java#L1) | `import java.util.*;` | Make Java utility classes available. This import is optional when no utilities are used. |
+| [3](Solution.java#L3) | `class Solution {` | Define the Solution class LeetCode calls. |
+| [4](Solution.java#L4) | `public int minDistance(String word1,String word2) {` | Take the source word and the target word. |
+| [5](Solution.java#L5) | `int[] dp=new int[word2.length()+1];` | Allocate a cell for every target prefix length including zero. |
+| [6](Solution.java#L6) | `for(int j=0;j<dp.length;j++) dp[j]=j;` | An empty source takes j insertions to form j characters. |
+| [7](Solution.java#L7) | `for(int i=1;i<=word1.length();i++) {` | Extend the source prefix by one character each round. |
+| [8](Solution.java#L8) | `int diagonal=dp[0];` | Save the old column-zero value for the first diagonal. |
+| [9](Solution.java#L9) | `dp[0]=i;` | A source of length i takes i deletions to become empty. |
+| [10](Solution.java#L10) | `for(int j=1;j<dp.length;j++) {` | Process target prefixes from left to right. |
+| [11](Solution.java#L11) | `int above=dp[j];` | Save the old value above before this cell changes. |
+| [12](Solution.java#L12) | `dp[j]=word1.charAt(i-1)==word2.charAt(j-1) ? diagonal` | If the last characters match, reuse the diagonal cost. |
+| [13](Solution.java#L13) | `: 1+Math.min(diagonal,Math.min(above,dp[j-1]));` | Otherwise add one to the cheapest neighbor. Diagonal replaces, above deletes, and left inserts. |
+| [14](Solution.java#L14) | `diagonal=above;` | Carry the old above value forward as the next diagonal. |
+| [17](Solution.java#L17) | `return dp[word2.length()];` | Return the cost for both full words. |
 
 Blank lines improve readability. A standalone closing brace ends the current block.
 
@@ -61,21 +61,45 @@ Word lengths m aur n ke liye time O(mn + m + n) aur space O(n).
 
 ### Code line by line
 
-| Java line | Is line ka kaam |
-| --- | --- |
-| [1](Solution.java#L1) | Java utility classes available karo. Jahan utilities use nahi hoti, wahaan ye import optional hai. |
-| [3](Solution.java#L3) | Solution class define karo jise LeetCode call karta hai. |
-| [4](Solution.java#L4) | Source aur target word lo. |
-| [5](Solution.java#L5) | Target ki har prefix length ke liye cell banao, zero ke liye bhi. |
-| [6](Solution.java#L6) | Khaali source se j characters banane ko j insertions chahiye. |
-| [7](Solution.java#L7) | Har round mein source prefix ek character bada karo. |
-| [8](Solution.java#L8) | Purana column-zero value pehle diagonal ke liye save karo. |
-| [9](Solution.java#L9) | Length i ke source ko khaali karne mein i deletions chahiye. |
-| [10](Solution.java#L10) | Target prefixes left se right process karo. |
-| [11](Solution.java#L11) | Cell change hone se pehle purana upar wala value save karo. |
-| [12](Solution.java#L12) | Last characters match hain toh diagonal cost use karo. |
-| [13](Solution.java#L13) | Warna cheapest neighbor mein ek jodo. Diagonal replace, upar delete aur left insert hai. |
-| [14](Solution.java#L14) | Purane upar wale value ko next diagonal banao. |
-| [17](Solution.java#L17) | Dono full words ki cost return karo. |
+| Line | Java code | Is line ka kaam |
+| --- | --- | --- |
+| [1](Solution.java#L1) | `import java.util.*;` | Java utility classes available karo. Jahan utilities use nahi hoti, wahaan ye import optional hai. |
+| [3](Solution.java#L3) | `class Solution {` | Solution class define karo jise LeetCode call karta hai. |
+| [4](Solution.java#L4) | `public int minDistance(String word1,String word2) {` | Source aur target word lo. |
+| [5](Solution.java#L5) | `int[] dp=new int[word2.length()+1];` | Target ki har prefix length ke liye cell banao, zero ke liye bhi. |
+| [6](Solution.java#L6) | `for(int j=0;j<dp.length;j++) dp[j]=j;` | Khaali source se j characters banane ko j insertions chahiye. |
+| [7](Solution.java#L7) | `for(int i=1;i<=word1.length();i++) {` | Har round mein source prefix ek character bada karo. |
+| [8](Solution.java#L8) | `int diagonal=dp[0];` | Purana column-zero value pehle diagonal ke liye save karo. |
+| [9](Solution.java#L9) | `dp[0]=i;` | Length i ke source ko khaali karne mein i deletions chahiye. |
+| [10](Solution.java#L10) | `for(int j=1;j<dp.length;j++) {` | Target prefixes left se right process karo. |
+| [11](Solution.java#L11) | `int above=dp[j];` | Cell change hone se pehle purana upar wala value save karo. |
+| [12](Solution.java#L12) | `dp[j]=word1.charAt(i-1)==word2.charAt(j-1) ? diagonal` | Last characters match hain toh diagonal cost use karo. |
+| [13](Solution.java#L13) | `: 1+Math.min(diagonal,Math.min(above,dp[j-1]));` | Warna cheapest neighbor mein ek jodo. Diagonal replace, upar delete aur left insert hai. |
+| [14](Solution.java#L14) | `diagonal=above;` | Purane upar wale value ko next diagonal banao. |
+| [17](Solution.java#L17) | `return dp[word2.length()];` | Dono full words ki cost return karo. |
 
 Blank lines readability ke liye hain. Akeli closing brace current block band karti hai.
+
+## Complete Java solution
+
+```java
+import java.util.*;
+
+class Solution {
+    public int minDistance(String word1,String word2) {
+        int[] dp=new int[word2.length()+1];
+        for(int j=0;j<dp.length;j++) dp[j]=j;
+        for(int i=1;i<=word1.length();i++) {
+            int diagonal=dp[0];
+            dp[0]=i;
+            for(int j=1;j<dp.length;j++) {
+                int above=dp[j];
+                dp[j]=word1.charAt(i-1)==word2.charAt(j-1) ? diagonal
+                    : 1+Math.min(diagonal,Math.min(above,dp[j-1]));
+                diagonal=above;
+            }
+        }
+        return dp[word2.length()];
+    }
+}
+```

@@ -22,17 +22,17 @@ O(n log n) time and O(n) worst-case auxiliary space for Java's object-array sort
 
 ### Line-by-line walkthrough
 
-| Java line | What it does |
-| --- | --- |
-| [1](Solution.java#L1) | Make Java utility classes available. This import is optional when no utilities are used. |
-| [3](Solution.java#L3) | Define the Solution class LeetCode calls. |
-| [4](Solution.java#L4) | Take the array of start/end pairs. |
-| [5](Solution.java#L5) | Sort in place by each interval's ending coordinate. |
-| [6](Solution.java#L6) | Start with an endpoint that cannot block the first interval and zero removals. |
-| [7](Solution.java#L7) | Visit intervals in increasing end order. |
-| [8](Solution.java#L8) | A start strictly before the last kept end overlaps, so count a removal. |
-| [9](Solution.java#L9) | Otherwise keep this interval and update the last ending coordinate. |
-| [11](Solution.java#L11) | Return the removal count. |
+| Line | Java code | What it does |
+| --- | --- | --- |
+| [1](Solution.java#L1) | `import java.util.*;` | Make Java utility classes available. This import is optional when no utilities are used. |
+| [3](Solution.java#L3) | `class Solution {` | Define the Solution class LeetCode calls. |
+| [4](Solution.java#L4) | `public int eraseOverlapIntervals(int[][] intervals) {` | Take the array of start/end pairs. |
+| [5](Solution.java#L5) | `Arrays.sort(intervals,Comparator.comparingInt(interval -> interval[1]));` | Sort in place by each interval's ending coordinate. |
+| [6](Solution.java#L6) | `int end=Integer.MIN_VALUE, removed=0;` | Start with an endpoint that cannot block the first interval and zero removals. |
+| [7](Solution.java#L7) | `for(int[] interval:intervals) {` | Visit intervals in increasing end order. |
+| [8](Solution.java#L8) | `if(interval[0]<end) removed++;` | A start strictly before the last kept end overlaps, so count a removal. |
+| [9](Solution.java#L9) | `else end=interval[1];` | Otherwise keep this interval and update the last ending coordinate. |
+| [11](Solution.java#L11) | `return removed;` | Return the removal count. |
 
 Blank lines improve readability. A standalone closing brace ends the current block.
 
@@ -56,16 +56,34 @@ Time O(n log n) aur Java object-array sort ki worst-case extra space O(n) hai.
 
 ### Code line by line
 
-| Java line | Is line ka kaam |
-| --- | --- |
-| [1](Solution.java#L1) | Java utility classes available karo. Jahan utilities use nahi hoti, wahaan ye import optional hai. |
-| [3](Solution.java#L3) | Solution class define karo jise LeetCode call karta hai. |
-| [4](Solution.java#L4) | Start/end pairs ka array lo. |
-| [5](Solution.java#L5) | Intervals ko end coordinate se in place sort karo. |
-| [6](Solution.java#L6) | End ko itna chhota rakho ki first interval block na ho. Removals zero se start karo. |
-| [7](Solution.java#L7) | Intervals ko increasing end order mein dekho. |
-| [8](Solution.java#L8) | Start agar last kept end se strictly chhota hai toh overlap hai, removal count badhao. |
-| [9](Solution.java#L9) | Warna interval rakho aur last end update karo. |
-| [11](Solution.java#L11) | Removal count return karo. |
+| Line | Java code | Is line ka kaam |
+| --- | --- | --- |
+| [1](Solution.java#L1) | `import java.util.*;` | Java utility classes available karo. Jahan utilities use nahi hoti, wahaan ye import optional hai. |
+| [3](Solution.java#L3) | `class Solution {` | Solution class define karo jise LeetCode call karta hai. |
+| [4](Solution.java#L4) | `public int eraseOverlapIntervals(int[][] intervals) {` | Start/end pairs ka array lo. |
+| [5](Solution.java#L5) | `Arrays.sort(intervals,Comparator.comparingInt(interval -> interval[1]));` | Intervals ko end coordinate se in place sort karo. |
+| [6](Solution.java#L6) | `int end=Integer.MIN_VALUE, removed=0;` | End ko itna chhota rakho ki first interval block na ho. Removals zero se start karo. |
+| [7](Solution.java#L7) | `for(int[] interval:intervals) {` | Intervals ko increasing end order mein dekho. |
+| [8](Solution.java#L8) | `if(interval[0]<end) removed++;` | Start agar last kept end se strictly chhota hai toh overlap hai, removal count badhao. |
+| [9](Solution.java#L9) | `else end=interval[1];` | Warna interval rakho aur last end update karo. |
+| [11](Solution.java#L11) | `return removed;` | Removal count return karo. |
 
 Blank lines readability ke liye hain. Akeli closing brace current block band karti hai.
+
+## Complete Java solution
+
+```java
+import java.util.*;
+
+class Solution {
+    public int eraseOverlapIntervals(int[][] intervals) {
+        Arrays.sort(intervals,Comparator.comparingInt(interval -> interval[1]));
+        int end=Integer.MIN_VALUE, removed=0;
+        for(int[] interval:intervals) {
+            if(interval[0]<end) removed++;
+            else end=interval[1];
+        }
+        return removed;
+    }
+}
+```

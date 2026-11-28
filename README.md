@@ -1,6 +1,6 @@
 # Algorithm LeetCode Questions
 
-17 Java solutions with beginner-friendly explanations in English and Hinglish. Start with the problem context and worked example, then use the linked line numbers to follow the code.
+17 Java solutions with beginner-friendly explanations in English and Hinglish. Start with the problem context and worked example. The walkthrough places each Java line beside its explanation in English and Hinglish. The full copyable solution is at the bottom of each problem README.
 
 Copy each problem's Solution.java into the LeetCode Java editor. LeetCode provides ListNode and TreeNode where needed.
 

@@ -22,19 +22,19 @@ O(mn) time and O(n) space for positive string lengths m and n.
 
 ### Line-by-line walkthrough
 
-| Java line | What it does |
-| --- | --- |
-| [1](Solution.java#L1) | Make Java utility classes available. This import is optional when no utilities are used. |
-| [3](Solution.java#L3) | Define the Solution class LeetCode calls. |
-| [4](Solution.java#L4) | Receive both strings. |
-| [5](Solution.java#L5) | Allocate one cell per second-string prefix. All start at zero for an empty first prefix. |
-| [6](Solution.java#L6) | Add the next first-string character per row. |
-| [7](Solution.java#L7) | Start with a zero diagonal because the second prefix can be empty. |
-| [8](Solution.java#L8) | Visit nonempty second-string prefixes left to right. |
-| [9](Solution.java#L9) | Save the previous row's value above before overwriting it. |
-| [10](Solution.java#L10) | Compare the two last characters. Extend the old diagonal on a match or take the larger of above and left. |
-| [11](Solution.java#L11) | Move the saved above value into diagonal for the next column. |
-| [14](Solution.java#L14) | Return the best length for both complete strings. |
+| Line | Java code | What it does |
+| --- | --- | --- |
+| [1](Solution.java#L1) | `import java.util.*;` | Make Java utility classes available. This import is optional when no utilities are used. |
+| [3](Solution.java#L3) | `class Solution {` | Define the Solution class LeetCode calls. |
+| [4](Solution.java#L4) | `public int longestCommonSubsequence(String text1,String text2) {` | Receive both strings. |
+| [5](Solution.java#L5) | `int[] dp=new int[text2.length()+1];` | Allocate one cell per second-string prefix. All start at zero for an empty first prefix. |
+| [6](Solution.java#L6) | `for(int i=0;i<text1.length();i++) {` | Add the next first-string character per row. |
+| [7](Solution.java#L7) | `int diagonal=0;` | Start with a zero diagonal because the second prefix can be empty. |
+| [8](Solution.java#L8) | `for(int j=1;j<dp.length;j++) {` | Visit nonempty second-string prefixes left to right. |
+| [9](Solution.java#L9) | `int above=dp[j];` | Save the previous row's value above before overwriting it. |
+| [10](Solution.java#L10) | `dp[j]=text1.charAt(i)==text2.charAt(j-1) ? diagonal+1 : Math.max(above,dp[j-1]);` | Compare the two last characters. Extend the old diagonal on a match or take the larger of above and left. |
+| [11](Solution.java#L11) | `diagonal=above;` | Move the saved above value into diagonal for the next column. |
+| [14](Solution.java#L14) | `return dp[text2.length()];` | Return the best length for both complete strings. |
 
 Blank lines improve readability. A standalone closing brace ends the current block.
 
@@ -58,18 +58,39 @@ Positive string lengths m aur n ke liye time O(mn) aur space O(n).
 
 ### Code line by line
 
-| Java line | Is line ka kaam |
-| --- | --- |
-| [1](Solution.java#L1) | Java utility classes available karo. Jahan utilities use nahi hoti, wahaan ye import optional hai. |
-| [3](Solution.java#L3) | Solution class define karo jise LeetCode call karta hai. |
-| [4](Solution.java#L4) | Dono strings lo. |
-| [5](Solution.java#L5) | Second string ki har prefix ka cell banao. Empty first prefix ke liye sab zero se start hain. |
-| [6](Solution.java#L6) | Har row mein first string ka agla character add karo. |
-| [7](Solution.java#L7) | Diagonal zero se start karo kyunki second prefix empty ho sakta hai. |
-| [8](Solution.java#L8) | Nonempty second prefixes left se right visit karo. |
-| [9](Solution.java#L9) | Overwrite se pehle previous row ka upar wala value save karo. |
-| [10](Solution.java#L10) | Dono last characters compare karo. Match par purane diagonal mein one jodo, warna upar aur left mein se bada lo. |
-| [11](Solution.java#L11) | Saved upar wala value next column ka diagonal bana do. |
-| [14](Solution.java#L14) | Dono complete strings ke liye best length return karo. |
+| Line | Java code | Is line ka kaam |
+| --- | --- | --- |
+| [1](Solution.java#L1) | `import java.util.*;` | Java utility classes available karo. Jahan utilities use nahi hoti, wahaan ye import optional hai. |
+| [3](Solution.java#L3) | `class Solution {` | Solution class define karo jise LeetCode call karta hai. |
+| [4](Solution.java#L4) | `public int longestCommonSubsequence(String text1,String text2) {` | Dono strings lo. |
+| [5](Solution.java#L5) | `int[] dp=new int[text2.length()+1];` | Second string ki har prefix ka cell banao. Empty first prefix ke liye sab zero se start hain. |
+| [6](Solution.java#L6) | `for(int i=0;i<text1.length();i++) {` | Har row mein first string ka agla character add karo. |
+| [7](Solution.java#L7) | `int diagonal=0;` | Diagonal zero se start karo kyunki second prefix empty ho sakta hai. |
+| [8](Solution.java#L8) | `for(int j=1;j<dp.length;j++) {` | Nonempty second prefixes left se right visit karo. |
+| [9](Solution.java#L9) | `int above=dp[j];` | Overwrite se pehle previous row ka upar wala value save karo. |
+| [10](Solution.java#L10) | `dp[j]=text1.charAt(i)==text2.charAt(j-1) ? diagonal+1 : Math.max(above,dp[j-1]);` | Dono last characters compare karo. Match par purane diagonal mein one jodo, warna upar aur left mein se bada lo. |
+| [11](Solution.java#L11) | `diagonal=above;` | Saved upar wala value next column ka diagonal bana do. |
+| [14](Solution.java#L14) | `return dp[text2.length()];` | Dono complete strings ke liye best length return karo. |
 
 Blank lines readability ke liye hain. Akeli closing brace current block band karti hai.
+
+## Complete Java solution
+
+```java
+import java.util.*;
+
+class Solution {
+    public int longestCommonSubsequence(String text1,String text2) {
+        int[] dp=new int[text2.length()+1];
+        for(int i=0;i<text1.length();i++) {
+            int diagonal=0;
+            for(int j=1;j<dp.length;j++) {
+                int above=dp[j];
+                dp[j]=text1.charAt(i)==text2.charAt(j-1) ? diagonal+1 : Math.max(above,dp[j-1]);
+                diagonal=above;
+            }
+        }
+        return dp[text2.length()];
+    }
+}
+```

@@ -22,14 +22,14 @@ O(n) time and O(1) space.
 
 ### Line-by-line walkthrough
 
-| Java line | What it does |
-| --- | --- |
-| [1](Solution.java#L1) | Make Java utility classes available. This import is optional when no utilities are used. |
-| [3](Solution.java#L3) | Define the Solution class LeetCode calls. |
-| [4](Solution.java#L4) | Accept prices in day order. |
-| [5](Solution.java#L5) | Start total profit at zero. |
-| [6](Solution.java#L6) | Compare with the previous day and add only a positive difference. |
-| [7](Solution.java#L7) | Return the total gained. |
+| Line | Java code | What it does |
+| --- | --- | --- |
+| [1](Solution.java#L1) | `import java.util.*;` | Make Java utility classes available. This import is optional when no utilities are used. |
+| [3](Solution.java#L3) | `class Solution {` | Define the Solution class LeetCode calls. |
+| [4](Solution.java#L4) | `public int maxProfit(int[] prices) {` | Accept prices in day order. |
+| [5](Solution.java#L5) | `int profit=0;` | Start total profit at zero. |
+| [6](Solution.java#L6) | `for(int i=1;i<prices.length;i++) profit+=Math.max(0,prices[i]-prices[i-1]);` | Compare with the previous day and add only a positive difference. |
+| [7](Solution.java#L7) | `return profit;` | Return the total gained. |
 
 Blank lines improve readability. A standalone closing brace ends the current block.
 
@@ -53,13 +53,27 @@ Time O(n) aur space O(1).
 
 ### Code line by line
 
-| Java line | Is line ka kaam |
-| --- | --- |
-| [1](Solution.java#L1) | Java utility classes available karo. Jahan utilities use nahi hoti, wahaan ye import optional hai. |
-| [3](Solution.java#L3) | Solution class define karo jise LeetCode call karta hai. |
-| [4](Solution.java#L4) | Prices din ke order mein lo. |
-| [5](Solution.java#L5) | Total profit zero se start karo. |
-| [6](Solution.java#L6) | Pichhle din se compare karo aur sirf positive difference jodo. |
-| [7](Solution.java#L7) | Total gain return karo. |
+| Line | Java code | Is line ka kaam |
+| --- | --- | --- |
+| [1](Solution.java#L1) | `import java.util.*;` | Java utility classes available karo. Jahan utilities use nahi hoti, wahaan ye import optional hai. |
+| [3](Solution.java#L3) | `class Solution {` | Solution class define karo jise LeetCode call karta hai. |
+| [4](Solution.java#L4) | `public int maxProfit(int[] prices) {` | Prices din ke order mein lo. |
+| [5](Solution.java#L5) | `int profit=0;` | Total profit zero se start karo. |
+| [6](Solution.java#L6) | `for(int i=1;i<prices.length;i++) profit+=Math.max(0,prices[i]-prices[i-1]);` | Pichhle din se compare karo aur sirf positive difference jodo. |
+| [7](Solution.java#L7) | `return profit;` | Total gain return karo. |
 
 Blank lines readability ke liye hain. Akeli closing brace current block band karti hai.
+
+## Complete Java solution
+
+```java
+import java.util.*;
+
+class Solution {
+    public int maxProfit(int[] prices) {
+        int profit=0;
+        for(int i=1;i<prices.length;i++) profit+=Math.max(0,prices[i]-prices[i-1]);
+        return profit;
+    }
+}
+```
